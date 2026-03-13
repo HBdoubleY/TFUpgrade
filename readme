@@ -1,0 +1,30 @@
+这是我项目的独立的TF卡插卡升级应用进程
+
+开发环境:在ubuntu上开发,通过交叉编译工具链最终运行在全志v853芯片的Linux系统上。
+运行环境:全志v853芯片的Linux系统上。
+
+项目结构：
+SDUpgrade/
+├── aw_pack_src                                 #全志打包工具出来的依赖文件，可能没有用到
+├── build/                                      #编译输出目录
+├── dependencies/                               #主要代码逻辑
+    通过Linux的inotify机制监控TF卡的升级文件,当升级文件出现或者变化后,和正在运行的应用进程进行校验md5sum对比是否不同,然后判断进行升级或者忽略。
+    升级过程会先创建一个"不要重启"的标志文件,避免杀掉正在运行的bin文件后另一个进程检测bin文件掉了会执行重启命令。
+    先停止相关进程
+    再拷贝新的bin文件到flash分区
+    再重新启动设备
+
+├── lvgl-gui/                                   #lvgl库以及UI入口
+├── main/                                       #应用入口
+├── output/                                     #编译输出目录
+├── share_lib/                                  #全志依赖库
+├── toolchain-sunxi-musl/                       #交叉编译工具链
+├── build.sh                                    #编译脚本
+├── CMakeLists.txt                              #CMakeLists.txt
+└── readme.md                                   #readme 文件
+
+编译步骤：
+1. 进入SDUpgrade目录
+2. 执行build.sh编译
+4. 将output/bin/SDUpgrade文件拷贝到全志v853芯片的Linux系统上
+5. 执行SDUpgrade程序
