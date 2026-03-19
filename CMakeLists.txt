@@ -39,6 +39,8 @@ add_compile_options(
     -Wformat
     -Werror=format-security
     -fstack-protector
+    -ffunction-sections
+    -fdata-sections
     -Wl,-z,now
     -Wl,-z,relro
     -Wl,-z,stack-size=10485760
@@ -117,16 +119,25 @@ file(GLOB_RECURSE APP_SOURCES
     "${CMAKE_SOURCE_DIR}/logic/*.c"
     "${CMAKE_SOURCE_DIR}/src/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/*.c"
-    "${CMAKE_SOURCE_DIR}/lvgl-gui/*.c"
     "${CMAKE_SOURCE_DIR}/res/*.c"
     "${CMAKE_SOURCE_DIR}/dependencies/*.cpp"
     "${CMAKE_SOURCE_DIR}/dependencies/*.c"
-    # "${CMAKE_SOURCE_DIR}/aw_pack_src/*.c"
-    # "${CMAKE_SOURCE_DIR}/aw_pack_src/*.cpp"
 )
 
-# 移除测试文件或其他不需要的文件（如果需要）
-# list(FILTER APP_SOURCES EXCLUDE REGEX ".*test.*")
+# LVGL: 仅编译核心库源码，排除 demos/examples/tests
+file(GLOB_RECURSE LVGL_CORE_SOURCES "${CMAKE_SOURCE_DIR}/lvgl-gui/lvgl/src/*.c")
+
+# LVGL 驱动: 仅编译实际使用的 sunxifb 显示驱动
+set(LVGL_DRIVER_SOURCES
+    ${CMAKE_SOURCE_DIR}/lvgl-gui/lv_drivers/display/sunxifb.c
+    ${CMAKE_SOURCE_DIR}/lvgl-gui/lv_drivers/display/sunxig2d.c
+    ${CMAKE_SOURCE_DIR}/lvgl-gui/lv_drivers/display/sunximem.c
+)
+
+# LVGL 应用层入口
+set(LVGL_APP_SOURCES ${CMAKE_SOURCE_DIR}/lvgl-gui/lvgl_main.c)
+
+list(APPEND APP_SOURCES ${LVGL_CORE_SOURCES} ${LVGL_DRIVER_SOURCES} ${LVGL_APP_SOURCES})
 
 # 创建可执行文件
 add_executable(${PROJECT_NAME} ${APP_SOURCES})
@@ -163,14 +174,11 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     -lrt
     -ldl
     -lm
-    # -lglog
-    # -lasound
-    # -lunwind
-    # -lz
-    ${CMAKE_SOURCE_DIR}/share_lib/libglog.so
-    ${CMAKE_SOURCE_DIR}/share_lib/libasound.so
-    ${CMAKE_SOURCE_DIR}/share_lib/libunwind.so
-    ${CMAKE_SOURCE_DIR}/share_lib/libz.so
+    # 以下动态库当前未使用，已移除以减小依赖
+    # ${CMAKE_SOURCE_DIR}/share_lib/libglog.so
+    # ${CMAKE_SOURCE_DIR}/share_lib/libasound.so
+    # ${CMAKE_SOURCE_DIR}/share_lib/libunwind.so
+    # ${CMAKE_SOURCE_DIR}/share_lib/libz.so
     ${CMAKE_SOURCE_DIR}/share_lib/libawion.so
 )
 

@@ -1,13 +1,12 @@
 // SDUpgradeManager.h - 简化版
 #pragma once
 
-#include <iostream>
+#include <cstdio>
 #include <fstream>
 #include <string>
 #include <vector>
 #include <cstring>
 #include <cstdlib>
-#include <cstdio>
 #include <unistd.h>
 #include <sys/wait.h>
 #include <sys/mount.h>

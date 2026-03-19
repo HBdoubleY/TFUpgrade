@@ -1,0 +1,19 @@
+Attempting to kill process: mdnsd
+Killing mdnsd (PID: 983)
+Sent SIGKILL to PID 983
+Attempting to kill process: hostapd
+Killing hostapd (PID: 967)
+Sent SIGKILL to PID 967
+Attempting to kill process: udhcpd
+Killing udhcpd (PID: 970)
+Sent SIGKILL to PID 970
+Process 970 terminated gracefully
+Attempting to kill process: wpa_supplicant
+Killing wpa_supplicant (PID: 974)
+Sent SIGKILL to PID 974
+Attempting to kill process: runcarplay
+Killing runcarplay (PID: 979)
+Sent SIGKILL to PID 979
+Killed
+------------- SDUpgrade requested no reboot -------------------
+Process 979 terminated gracefully

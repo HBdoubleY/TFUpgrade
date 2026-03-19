@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../lvgl-gui/lvgl/demos/lv_demos.h"
+#include "../lvgl-gui/lvgl/lvgl.h"
 #include <stdbool.h>
 
 #ifdef __cplusplus

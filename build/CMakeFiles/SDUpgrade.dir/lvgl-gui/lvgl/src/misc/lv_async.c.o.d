@@ -1,0 +1,22 @@
+CMakeFiles/SDUpgrade.dir/lvgl-gui/lvgl/src/misc/lv_async.c.o: \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/lv_async.c \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdc-predef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/lv_async.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/lv_types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdint.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/alltypes.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/stdint.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/lv_mem.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/../lv_conf_internal.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/../lv_conf_kconfig.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lv_conf.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stddef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/string.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/features.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/glibc-types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/cdefs.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/strings.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/lv_timer.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/../hal/lv_hal_tick.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/misc/../hal/../lv_conf_internal.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdbool.h

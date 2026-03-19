@@ -1,0 +1,26 @@
+CMakeFiles/SDUpgrade.dir/lvgl-gui/lvgl/src/font/lv_font.c.o: \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/lv_font.c \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdc-predef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/lv_font.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../lv_conf_internal.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdint.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/alltypes.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/stdint.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../lv_conf_kconfig.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lv_conf.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stddef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdbool.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/lv_symbol_def.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_area.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/../lv_conf_internal.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_utils.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_log.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_assert.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_log.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/font/../misc/lv_mem.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/string.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/features.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/glibc-types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/cdefs.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/strings.h

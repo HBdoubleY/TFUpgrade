@@ -1,0 +1,34 @@
+CMakeFiles/SDUpgrade.dir/dependencies/fb_clear.c.o: \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/dependencies/fb_clear.c \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdc-predef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdio.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/features.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/glibc-types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/cdefs.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/alltypes.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdlib.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/alloca.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/string.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/strings.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdbool.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/unistd.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/posix.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/fcntl.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/fcntl.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/mman.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/mman.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/ioctl.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/ioctl.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/ioctl_fix.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/linux/fb.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/linux/types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/asm/types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/asm-generic/int-ll64.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/asm/bitsperlong.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/asm-generic/bitsperlong.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/linux/posix_types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/linux/stddef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/asm/posix_types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/asm-generic/posix_types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/linux/i2c.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/dependencies/fb_clear.h

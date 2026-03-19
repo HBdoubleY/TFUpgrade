@@ -1,91 +1,17 @@
 #include "lvgl/lvgl.h"
-#include "lvgl/demos/lv_demos.h"
 #include "lv_drivers/display/sunxifb.h"
-#include "lv_drivers/indev/evdev.h"
 #include <unistd.h>
 #include <pthread.h>
-#include <time.h>
 #include <sys/time.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include "lv_drv_conf.h"
 #include "lvgl_main.h"
-#include <pthread.h>
 #include "../dependencies/UpgradeUI.h"
 
-// #include "lv_sdcard_widgets.h"
-///////////////////////////////////
-// #include <utils/plat_log.h>
-// #include <sys/stat.h>
-// #include <hwdisplay.h>
-// #include <confparser.h>
-// #include <mpi_sys.h>
-// #include <mpi_vo.h>
-// #include <mpi_vdec.h>
-// #include <mm_comm_sys.h>
-// #include <mm_comm_video.h>
-// #include <mm_comm_vo.h>
-// #include <tsemaphore.h>
-// #include <fcntl.h>
-// #include "lv_conf_internal.h"
-//#include "lv_fs_posix.h"  // 需要包含这个头文件
-///////////////////////////////////
 static pthread_t threadID;
 int screanWidth = 1440;
 int screanHeight = 720;
-
-static void bt_status_check_timer(lv_timer_t *timer) {
-    // printf("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx11111111111111111111111111111111\n");
-    // if(bt_state != get_BT_connect_state()){
-    //     bt_state = get_BT_connect_state();
-    //     printf("#####the bt connected state is change:state:%d,%s", bt_state,get_phone_name());
-    //     if(bt_state){
-    //         // if(lv_obj_is_valid(guider_ui.screen_SET_label_connect)){
-    //         // lv_label_set_text(guider_ui.screen_SET_label_connect,get_phone_name());
-    //         // lv_obj_invalidate(guider_ui.screen_SET_label_connect);
-    //     } 
-    //     }else{
-    //         // if(lv_obj_is_valid(guider_ui.screen_SET_label_connect)){
-    //         // lv_label_set_text(guider_ui.screen_SET_label_connect,"disconnect");
-    //         // lv_obj_invalidate(guider_ui.screen_SET_label_connect);
-    //         // } 
-    //     }
-    // }
-}
-
-void lv_touch_feedback_cb(lv_indev_drv_t * drv, uint8_t event){
-    // printf("-----%s--------%d-----\n",__func__,__LINE__);
-    lv_point_t point;
-    lv_obj_t* current_screen = lv_scr_act();
-    // LinkType type;
-    // if(current_screen == guider_ui.screen_androidAuto){
-    //     type = LINK_TYPE_ANDROIDAUTO;
-    // }else if(current_screen == guider_ui.screen_carPlay){
-    //     type = LINK_TYPE_CARPLAY;
-    // }else{
-    //     return;
-    // }
-    // if(g_sys_Data.linktype != LINK_TYPE_CARPLAY && g_sys_Data.linktype != LINK_TYPE_ANDROIDAUTO){
-    //     printf("######------linktype-----%d-------------\n",g_sys_Data.linktype);
-    //     return;
-    // }
-    switch (event){
-    case LV_EVENT_PRESSED:    
-    case LV_EVENT_PRESSING:
-        /* code */
-	    lv_indev_get_point(lv_indev_get_act(), &point);
-    	// request_link_touchevent(type,true,point.x,point.y);
-	    printf("###### down-------screen touch point---x:%d----y:%d\n",point.x,point.y);
-        break;
-    case LV_EVENT_RELEASED:
-    	lv_indev_get_point(lv_indev_get_act(), &point);
-        // request_link_touchevent(type,false,point.x,point.y);
-        printf("######  up-------screen touch point---x:%d----y:%d\n",point.x,point.y);	    
-        break;
-    default:
-        break;
-    }
-}
 
 int lvgl_main(int w, int h)
 {
@@ -132,22 +58,8 @@ int lvgl_main(int w, int h)
 #endif
     lv_disp_drv_register(&disp_drv);
 
-    evdev_init();
-    static lv_indev_drv_t indev_drv;
-    lv_indev_drv_init(&indev_drv);                /*Basic initialization*/
-    indev_drv.type =LV_INDEV_TYPE_POINTER;        /*See below.*/
-    indev_drv.read_cb = evdev_read;               /*See below.*/
-    indev_drv.feedback_cb = lv_touch_feedback_cb;
-    /*Register the driver in LVGL and save the created input device object*/
-    lv_indev_t * evdev_indev = lv_indev_drv_register(&indev_drv);
-
-
-//////////////////////////////////////    
-    // upgrade_ui_init();
     upgrade_ui_create_progress_window();
-/////////////////////////////////////
 
-    // lv_timer_create(bt_status_check_timer, 500, NULL);
     /*Handle LitlevGL tasks (tickless mode)*/
     while(1) {
         upgrade_ui_pump();

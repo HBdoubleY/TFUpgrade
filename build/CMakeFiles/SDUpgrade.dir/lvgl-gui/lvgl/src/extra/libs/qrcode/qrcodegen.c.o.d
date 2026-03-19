@@ -1,0 +1,19 @@
+CMakeFiles/SDUpgrade.dir/lvgl-gui/lvgl/src/extra/libs/qrcode/qrcodegen.c.o: \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/extra/libs/qrcode/qrcodegen.c \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdc-predef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/assert.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/features.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/glibc-types.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/sys/cdefs.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/limits.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/limits.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdlib.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/alltypes.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/alloca.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/string.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/strings.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/lvgl-gui/lvgl/src/extra/libs/qrcode/qrcodegen.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdbool.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stddef.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/stdint.h \
+ /home/hyby/Desktop/v853-release/TFCardUpgradeAPP/toolchain-sunxi-musl/toolchain/include/bits/stdint.h

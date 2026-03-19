@@ -1,0 +1,7 @@
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/SDUpgrade.dir
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/edit_cache.dir
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/rebuild_cache.dir
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/list_install_components.dir
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/install.dir
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/install/local.dir
+/home/hyby/Desktop/v853-release/TFCardUpgradeAPP/build/CMakeFiles/install/strip.dir

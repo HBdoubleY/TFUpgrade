@@ -3,11 +3,10 @@
 #include <sys/sysinfo.h>
 #include <fstream>
 #include <sstream>
-#include <memory>
-#include <functional>
-#include <regex>
 #include <sys/reboot.h>
+#include <linux/reboot.h>
 #include <sys/inotify.h>
+#include <algorithm>  // 添加这一行
 #include <poll.h>
 
 
@@ -38,7 +37,7 @@ bool SDUpgradeMonitor::init_inotify_monitor(void) {
     // 创建inotify实例
     inotify_fd = inotify_init1(IN_NONBLOCK);
     if (inotify_fd < 0) {
-        std::cerr << "Failed to initialize inotify: " << strerror(errno) << std::endl;
+        fprintf(stderr, "Failed to initialize inotify: %s\n", strerror(errno));
         return false;
     }
     
@@ -48,7 +47,7 @@ bool SDUpgradeMonitor::init_inotify_monitor(void) {
         mount_watch_fd = inotify_add_watch(inotify_fd, MOUNTPATH, 
                                          IN_CREATE | IN_DELETE | IN_MOVED_TO | IN_MOVED_FROM);
         if (mount_watch_fd < 0) {
-            std::cerr << "Failed to add watch for mount point: " << strerror(errno) << std::endl;
+            fprintf(stderr, "Failed to add watch for mount point: %s\n", strerror(errno));
         }
         
         // 如果目录存在，直接尝试监控文件
@@ -56,9 +55,9 @@ bool SDUpgradeMonitor::init_inotify_monitor(void) {
             file_watch_fd = inotify_add_watch(inotify_fd, SDCARDUPGRADEFILENAME,
                                             IN_MODIFY | IN_CLOSE_WRITE | IN_MOVE_SELF | IN_DELETE_SELF);
             if (file_watch_fd < 0) {
-                std::cerr << "Failed to add watch for upgrade file: " << strerror(errno) << std::endl;
+                fprintf(stderr, "Failed to add watch for upgrade file: %s\n", strerror(errno));
             } else {
-                std::cout << "Monitoring upgrade file: " << SDCARDUPGRADEFILENAME << std::endl;
+                printf("Monitoring upgrade file: %s\n", SDCARDUPGRADEFILENAME);
             }
         }
     }
@@ -71,7 +70,7 @@ bool SDUpgradeMonitor::init_inotify_monitor(void) {
     // 创建inotify实例
     inotify_fd = inotify_init1(IN_NONBLOCK);
     if (inotify_fd < 0) {
-        std::cerr << "Failed to initialize inotify: " << strerror(errno) << std::endl;
+        fprintf(stderr, "Failed to initialize inotify: %s\n", strerror(errno));
         return false;
     }
     
@@ -81,7 +80,7 @@ bool SDUpgradeMonitor::init_inotify_monitor(void) {
         mount_watch_fd = inotify_add_watch(inotify_fd, MOUNTPATH, 
                                          IN_CREATE | IN_DELETE | IN_MOVED_TO | IN_MOVED_FROM);
         if (mount_watch_fd < 0) {
-            std::cerr << "Failed to add watch for mount point: " << strerror(errno) << std::endl;
+            fprintf(stderr, "Failed to add watch for mount point: %s\n", strerror(errno));
         }
         
         // 如果目录存在，直接尝试监控文件
@@ -89,9 +88,9 @@ bool SDUpgradeMonitor::init_inotify_monitor(void) {
             file_watch_fd = inotify_add_watch(inotify_fd, SDCARDUPGRADEFILENAME,
                                             IN_MODIFY | IN_CLOSE_WRITE | IN_MOVE_SELF | IN_DELETE_SELF);
             if (file_watch_fd < 0) {
-                std::cerr << "Failed to add watch for upgrade file: " << strerror(errno) << std::endl;
+                fprintf(stderr, "Failed to add watch for upgrade file: %s\n", strerror(errno));
             } else {
-                std::cout << "Monitoring upgrade file: " << SDCARDUPGRADEFILENAME << std::endl;
+                printf("Monitoring upgrade file: %s\n", SDCARDUPGRADEFILENAME);
             }
         }
     } else {
@@ -122,7 +121,7 @@ void SDUpgradeMonitor::handle_inotify_events(void) {
     
     if (len < 0) {
         if (errno != EAGAIN && errno != EWOULDBLOCK) {
-            std::cerr << "Error reading inotify events: " << strerror(errno) << std::endl;
+            fprintf(stderr, "Error reading inotify events: %s\n", strerror(errno));
         }
         return;
     }
@@ -135,7 +134,7 @@ void SDUpgradeMonitor::handle_inotify_events(void) {
             if (event->mask & IN_CREATE || event->mask & IN_MOVED_TO) {
                 // 检查是否是升级文件
                 if (event->len > 0 && strcmp(event->name, "runcarplay") == 0) {
-                    std::cout << "Upgrade file created/moved to mount point" << std::endl;
+                    printf("Upgrade file created/moved to mount point\n");
                     
                     // 等待一小段时间确保文件完全写入
                     usleep(500000); // 500ms
@@ -147,7 +146,7 @@ void SDUpgradeMonitor::handle_inotify_events(void) {
                 }
             } else if (event->mask & IN_DELETE || event->mask & IN_MOVED_FROM) {
                 if (event->len > 0 && strcmp(event->name, "runcarplay") == 0) {
-                    std::cout << "Upgrade file removed from mount point" << std::endl;
+                    printf("Upgrade file removed from mount point\n");
                     // 文件被删除，移除文件监控
                     if (file_watch_fd >= 0) {
                         inotify_rm_watch(inotify_fd, file_watch_fd);
@@ -159,7 +158,7 @@ void SDUpgradeMonitor::handle_inotify_events(void) {
         // 处理文件事件
         else if (event->wd == file_watch_fd) {
             if ((event->mask & IN_MODIFY) || (event->mask & IN_CLOSE_WRITE)) {
-                std::cout << "Upgrade file modified/closed after write" << std::endl;
+                printf("Upgrade file modified/closed after write\n");
                 
                 // 等待一小段时间确保文件完全写入
                 usleep(1000000); // 1秒
@@ -169,7 +168,7 @@ void SDUpgradeMonitor::handle_inotify_events(void) {
                     sdcard_upfile_upgrade();
                 }
             } else if (event->mask & IN_DELETE_SELF || event->mask & IN_MOVE_SELF) {
-                std::cout << "Upgrade file deleted/moved" << std::endl;
+                printf("Upgrade file deleted/moved\n");
                 // 文件被删除或移动，移除监控
                 file_watch_fd = -1;
             }
@@ -188,25 +187,25 @@ bool SDUpgradeMonitor::safe_upgrade_check(void) {
     
     // 1. 检查挂载点是否仍然存在
     if (!is_tfcard_mounted()) {
-        std::cout << "SD card not mounted, ignoring event (possible physical removal)" << std::endl;
+        printf("SD card not mounted, ignoring event (possible physical removal)\n");
         return false;
     }
     
     // 2. 检查文件是否存在且可访问
     if (!check_target_file(SDCARDUPGRADEFILENAME)) {
-        std::cout << "Upgrade file no longer exists, ignoring event" << std::endl;
+        printf("Upgrade file no longer exists, ignoring event\n");
         return false;
     }
     
     // 3. 检查文件大小是否合理（大于1KB）
     struct stat st;
     if (stat(SDCARDUPGRADEFILENAME, &st) != 0) {
-        std::cout << "Failed to stat upgrade file" << std::endl;
+        printf("Failed to stat upgrade file\n");
         return false;
     }
     
     if (st.st_size < 1024) {
-        std::cout << "Upgrade file too small (" << st.st_size << " bytes), ignoring" << std::endl;
+        printf("Upgrade file too small (%ld bytes), ignoring\n", (long)st.st_size);
         return false;
     }
     
@@ -216,12 +215,12 @@ bool SDUpgradeMonitor::safe_upgrade_check(void) {
     std::string md5_2 = calculate_md5(SDCARDUPGRADEFILENAME);
     
     if (md5_1.empty() || md5_2.empty()) {
-        std::cout << "Failed to calculate MD5, file may be in use" << std::endl;
+        printf("Failed to calculate MD5, file may be in use\n");
         return false;
     }
     
     if (md5_1 != md5_2) {
-        std::cout << "File MD5 not stable, still being written" << std::endl;
+        printf("File MD5 not stable, still being written\n");
         return false;
     }
     
@@ -240,7 +239,7 @@ std::vector<pid_t> SDUpgradeMonitor::get_pids_by_cmdline(
     DIR* proc_dir = opendir("/proc");
     
     if (!proc_dir) {
-        std::cerr << "无法打开/proc目录" << std::endl;
+        fprintf(stderr, "无法打开/proc目录\n");
         return pids;
     }
     
@@ -285,20 +284,6 @@ std::vector<pid_t> SDUpgradeMonitor::get_pids_by_cmdline(
                             match = true;
                         }
                         break;
-#if 0
-                    case 2:  // 正则匹配
-                        #if __cplusplus >= 201103L
-                        try {
-                            std::regex pattern(cmdline_pattern);
-                            if (std::regex_search(cmdline_content, pattern)) {
-                                match = true;
-                            }
-                        } catch (const std::regex_error& e) {
-                            std::cerr << "正则表达式错误: " << e.what() << std::endl;
-                        }
-                        #endif
-                        break;
-#endif
                     default:
                         break;
                 }
@@ -315,36 +300,36 @@ std::vector<pid_t> SDUpgradeMonitor::get_pids_by_cmdline(
 }
 
 void SDUpgradeMonitor::kill_process(const std::string& process_name) {
-    std::cout << "Attempting to kill process: " << process_name << std::endl;
+    printf("Attempting to kill process: %s\n", process_name.c_str());
 
     std::vector<pid_t> pids = get_pids_by_cmdline(process_name, 0);
     if (pids.empty()) {
-        std::cout << "No running process found: " << process_name << std::endl;
+        printf("No running process found: %s\n", process_name.c_str());
         return;
     }
     
     for (pid_t pid : pids) {
         if (pid == getpid()) {
-            std::cout << "Skipping self (PID: " << pid << ")" << std::endl;
+            printf("Skipping self (PID: %d)\n", pid);
             continue;
         }
         
-        std::cout << "Killing " << process_name << " (PID: " << pid << ")" << std::endl;
+        printf("Killing %s (PID: %d)\n", process_name.c_str(), pid);
         
         if (kill(pid, SIGKILL) == 0) {
-            std::cout << "Sent SIGKILL to PID " << pid << std::endl;
+            printf("Sent SIGKILL to PID %d\n", pid);
         }
         
         for (int i = 0; i < 10; i++) {
             if (kill(pid, 0) != 0) {
-                std::cout << "Process " << pid << " terminated gracefully" << std::endl;
+                printf("Process %d terminated gracefully\n", pid);
                 break;
             }
             usleep(100000);
         }
         
         if (kill(pid, 0) == 0) {
-            std::cout << "Process " << pid << " still alive, sending SIGKILL" << std::endl;
+            printf("Process %d still alive, sending SIGKILL\n", pid);
             kill(pid, SIGKILL);
             usleep(50000);
         }
@@ -373,7 +358,7 @@ std::string SDUpgradeMonitor::calculate_md5(const std::string& file_path) {
 
 bool SDUpgradeMonitor::check_files(void) {
     if (!is_tfcard_mounted() && !check_target_file(SDCARDUPGRADEFILENAME)) {
-        std::cout << "Cannot check up file" << std::endl;
+        printf("Cannot check up file\n");
         return false;
     }
 
@@ -407,7 +392,7 @@ bool SDUpgradeMonitor::verify_upgrade() {
         std::getline(md5_file, before_upgrade_md5);
         md5_file.close();
     } else {
-        std::cout << "Cannot read expected MD5 from backup" << std::endl;
+        printf("Cannot read expected MD5 from backup\n");
         return false;
     }
 
@@ -417,30 +402,30 @@ bool SDUpgradeMonitor::verify_upgrade() {
 }
 
 void SDUpgradeMonitor::update_progress(int percent, const std::string& message) {
-    std::cout << "Progress: " << percent << "% - " << message << std::endl;
+    printf("Progress: %d%% - %s\n", percent, message.c_str());
     upgrade_ui_update_progress(percent, message.c_str());
 }
 
 void SDUpgradeMonitor::show_message(const std::string& title, const std::string& message, bool error) {
-    std::cout << title << ": " << message << std::endl;
+    printf("%s: %s\n", title.c_str(), message.c_str());
     upgrade_ui_show_message(title.c_str(), message.c_str(), error);
 }
 
 bool SDUpgradeMonitor::copy_file_with_progress(const std::string& src, const std::string& dst) {
-    std::cout << "Copying from " << src << " to " << dst << std::endl;
+    printf("Copying from %s to %s\n", src.c_str(), dst.c_str());
 
     update_progress(0, "Preparing to copy file...");
 
     int src_fd = open(src.c_str(), O_RDONLY);
     if (src_fd < 0) {
-        std::cout << "Failed to open source file: " << strerror(errno) << std::endl;
+        printf("Failed to open source file: %s\n", strerror(errno));
         update_progress(0, "Failed to open the source file");
         return false;
     }
 
     struct stat st;
     if (fstat(src_fd, &st) < 0) {
-        std::cout << "Failed to get file size: " << strerror(errno) << std::endl;
+        printf("Failed to get file size: %s\n", strerror(errno));
         close(src_fd);
         update_progress(0, "Failed to obtain the file size");
         return false;
@@ -449,7 +434,7 @@ bool SDUpgradeMonitor::copy_file_with_progress(const std::string& src, const std
     off_t total_size = st.st_size;
     off_t copied_size = 0;
     
-    std::cout << "File size: " << total_size << " bytes" << std::endl;
+    printf("File size: %ld bytes\n", (long)total_size);
     update_progress(0, "Start copying files...");
     
     std::string dir = dst.substr(0, dst.find_last_of('/'));
@@ -457,7 +442,7 @@ bool SDUpgradeMonitor::copy_file_with_progress(const std::string& src, const std
     
     int dst_fd = open(dst.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0755);
     if (dst_fd < 0) {
-        std::cout << "Failed to create destination file: " << strerror(errno) << std::endl;
+        printf("Failed to create destination file: %s\n", strerror(errno));
         close(src_fd);
         update_progress(0, "Failed to create the target file");
         return false;
@@ -476,14 +461,14 @@ bool SDUpgradeMonitor::copy_file_with_progress(const std::string& src, const std
                 if (errno == EINTR) {
                     continue;
                 }
-                std::cout << "Write error: " << strerror(errno) << std::endl;
+                printf("Write error: %s\n", strerror(errno));
                 close(src_fd);
                 close(dst_fd);
                 update_progress(0, "Failed to write to the file");
                 return false;
             }
             if (bytes_written == 0) {
-                std::cout << "Write returned 0 (unexpected)" << std::endl;
+                printf("Write returned 0 (unexpected)\n");
                 close(src_fd);
                 close(dst_fd);
                 update_progress(0, "Failed to write to the file");
@@ -505,7 +490,7 @@ bool SDUpgradeMonitor::copy_file_with_progress(const std::string& src, const std
     close(dst_fd);
     
     if (bytes_read < 0) {
-        std::cout << "Read error: " << strerror(errno) << std::endl;
+        printf("Read error: %s\n", strerror(errno));
         update_progress(0, "Failed to read the file");
         return false;
     }
@@ -514,11 +499,11 @@ bool SDUpgradeMonitor::copy_file_with_progress(const std::string& src, const std
     
     struct stat dst_st;
     if (stat(dst.c_str(), &dst_st) == 0 && dst_st.st_size == total_size) {
-        std::cout << "File copied successfully, size verified" << std::endl;
+        printf("File copied successfully, size verified\n");
         update_progress(100, "File copy completed");
         return true;
     } else {
-        std::cout << "File size mismatch after copy" << std::endl;
+        printf("File size mismatch after copy\n");
         update_progress(0, "File size verification failed");
         return false;
     }
@@ -530,8 +515,8 @@ void SDUpgradeMonitor::sdcard_upfile_upgrade(void) {
         return;
     }
 
-    std::cout << "=== STARTING sdcard_upfile_upgrade() PROCESS ===" << std::endl;
-    std::cout << "SDCARD UPGRADE FILE FOUND - STARTING UPGRADE" << std::endl;
+    printf("=== STARTING sdcard_upfile_upgrade() PROCESS ===\n");
+    printf("SDCARD UPGRADE FILE FOUND - STARTING UPGRADE\n");
 
     // 屏幕亮度调低
     system("echo setbl> /sys/kernel/debug/dispdbg/command; echo lcd0 > /sys/kernel/debug/dispdbg/name; echo 255 > /sys/kernel/debug/dispdbg/param; echo 1 > /sys/kernel/debug/dispdbg/start");
@@ -543,13 +528,42 @@ void SDUpgradeMonitor::sdcard_upfile_upgrade(void) {
     flagfile << "disable" << std::endl;
     flagfile.close();
     // 2. 需要关闭的相关进程表
+#if 0
     std::vector<std::string> processes_to_kill = {
         "/opt/work/app/run.config", 
-        "/opt/work/app/carplay/gocsdk", 
+        // "/opt/work/app/carplay/gocsdk", 
         "runcarplay"
     };
+#else
+    std::vector<std::string> processes_to_kill = {
+        "/opt/work/app/run.config",         // 修正原笔误（run.config → run1.config）
+        "/opt/work/app/carplay/gocsdk",     // 已存在，保留
+        "zlink.sh",                         // 匹配 998 进程（zlink.sh 脚本）
+        "z-link",                           // 匹配 1828 进程（z-link 可执行文件）
+        "mdnsd",                            // 匹配 1847 进程（mDNS 服务）
+        // 新增的网络服务进程
+        "hostapd",                          // 匹配 989 进程
+        "udhcpd",                           // 匹配 991 进程
+        "wpa_supplicant",                   // 匹配 996 进程
+        "runcarplay"                        // 已存在，保留
+    };
+#endif
+/*
+  989 root      4012 S    hostapd -B /etc/hostapd.conf
+  991 root       992 S    udhcpd -f /etc/udhcpd.conf wlan0
+  996 root      4016 S    wpa_supplicant -B -i wlan1 -D nl80211 -c /tmp/wpa_wl
+  997 root      6996 S<   /opt/work/app/carplay/gocsdk
+  998 root       984 S    {zlink.sh} /bin/sh /opt/work/app/carplay/carplaylib/
+ 1000 root      3272 S    {XbsHyUpgrade} ./SDUpgrade
+ 1001 root      100m S    ./runcarplay
+ 1011 root      9064 S<   /opt/work/app/carplay/gocsdk
+ 1037 root         0 SW   [kworker/u2:1]
+ 1476 root     15796 S    /opt/work/app/carplay/carplaylib/z-link
+ 1604 root      1200 S    mdnsd
+ 1617 root       984 R    ps
+*/
     // 3. 停止相关进程
-    std::cout << "Stopping related processes..." << std::endl;
+    printf("Stopping related processes...\n");
     for (const auto& proc_name : processes_to_kill) {
         kill_process(proc_name);
     }
@@ -581,9 +595,9 @@ void SDUpgradeMonitor::sdcard_upfile_upgrade(void) {
     // 6. 删除旧文件
     update_progress(0, "Delet old file...");
     std::string old_file = OLDFILEPATH;
-    std::cout << "Removing old file: " << old_file << std::endl;
+    printf("Removing old file: %s\n", old_file.c_str());
     if (unlink(old_file.c_str()) == 0) {
-        std::cout << "Old file removed successfully" << std::endl;
+        printf("Old file removed successfully\n");
     }
     sync();
     sleep(1);
@@ -597,27 +611,29 @@ void SDUpgradeMonitor::sdcard_upfile_upgrade(void) {
         update_progress(100, "File copy completed, verifying now...");
         // 8. 验证升级
         if (verify_upgrade()) {
-            std::cout << "=== UPGRADE SUCCESSFULLY ===" << std::endl;
+            printf("=== UPGRADE SUCCESSFULLY ===\n");
             update_progress(100, "Upgrade successful");
             sleep(1);
             show_message("Upgrade successful", "Upgrade completed, please wait for the device to restart", false);
         } else {
-            std::cout << "=== UPGRADE VERIFICATION FAILED ===" << std::endl;
+            printf("=== UPGRADE VERIFICATION FAILED ===\n");
             update_progress(0, "Upgrade verification failed");
             sleep(1);
             show_message("Upgrade failed", "File verification failed, please check the file and reboot device", true);
         }
     } else {
-        std::cout << "=== UPGRADE FAILED ===" << std::endl;
+        printf("=== UPGRADE FAILED ===\n");
         update_progress(0, "Upgrade copy failed");
         sleep(1);
         show_message("Upgrade failed", "File verification failed, please check the file and reboot device", true);
     }
 
     sync();
-    sleep(2);
-    std::cout << "REBOOTING SYSTEM..." << std::endl;
-    reboot(RB_AUTOBOOT);
+    // sleep(2);
+    printf("REBOOTING SYSTEM...\n");
+    // reboot(RB_AUTOBOOT);
+    system("echo 1 > /dev/watchdog");
+    // reboot(LINUX_REBOOT_CMD_RESTART);
 }
 
 bool SDUpgradeMonitor::is_tfcard_mounted(void) {
@@ -652,15 +668,15 @@ bool SDUpgradeMonitor::check_target_file(const char *file_path) {
 #if 0
 void SDUpgradeMonitor::monitor_loop(void) {
     // 升级信息进程启动进程打印
-    std::cout << "==========================================" << std::endl;
-    std::cout << "SD Upgrade Monitor Started (inotify mode)" << std::endl;
-    std::cout << "Monitor PID: " << getpid() << std::endl;
-    std::cout << "Process Name: XbsHyUpgrade" << std::endl;
-    std::cout << "==========================================" << std::endl;
+    printf("==========================================\n");
+    printf("SD Upgrade Monitor Started (inotify mode)\n");
+    printf("Monitor PID: %d\n", getpid());
+    printf("Process Name: XbsHyUpgrade\n");
+    printf("==========================================\n");
     
     // 初始化inotify监控
     if (!init_inotify_monitor()) {
-        std::cerr << "Failed to initialize inotify, falling back to polling mode" << std::endl;
+        fprintf(stderr, "Failed to initialize inotify, falling back to polling mode\n");
         // 降级为轮询模式
         while (true) {
             if (is_tfcard_mounted() && check_target_file(SDCARDUPGRADEFILENAME)) {
@@ -676,15 +692,15 @@ void SDUpgradeMonitor::monitor_loop(void) {
     fds[0].fd = inotify_fd;
     fds[0].events = POLLIN;
     
-    std::cout << "Inotify monitor initialized successfully" << std::endl;
-    std::cout << "Waiting for upgrade file events..." << std::endl;
+    printf("Inotify monitor initialized successfully\n");
+    printf("Waiting for upgrade file events...\n");
     
     while (true) {
         // 等待inotify事件，超时时间为1秒（用于定期检查挂载状态）
         int poll_count = poll(fds, 1, 1000);
         
         if (poll_count < 0) {
-            std::cerr << "Poll error: " << strerror(errno) << std::endl;
+            fprintf(stderr, "Poll error: %s\n", strerror(errno));
             sleep(1);
             continue;
         }
@@ -695,8 +711,7 @@ void SDUpgradeMonitor::monitor_loop(void) {
             bool current_mount_state = is_tfcard_mounted();
             
             if (last_mount_state != current_mount_state) {
-                std::cout << "Mount state changed: " << last_mount_state 
-                         << " -> " << current_mount_state << std::endl;
+                printf("Mount state changed: %d -> %d\n", last_mount_state, current_mount_state);
                 
                 // 重新初始化监控
                 if (file_watch_fd >= 0) {
@@ -710,7 +725,7 @@ void SDUpgradeMonitor::monitor_loop(void) {
                         file_watch_fd = inotify_add_watch(inotify_fd, SDCARDUPGRADEFILENAME,
                                                         IN_MODIFY | IN_CLOSE_WRITE | IN_MOVE_SELF | IN_DELETE_SELF);
                         if (file_watch_fd >= 0) {
-                            std::cout << "Re-monitored upgrade file" << std::endl;
+                            printf("Re-monitored upgrade file\n");
                         }
                     }
                 }
@@ -730,15 +745,15 @@ void SDUpgradeMonitor::monitor_loop(void) {
 // SDUpgradeManager.cpp - 修改关键部分
 void SDUpgradeMonitor::monitor_loop(void) {
     // 升级信息进程启动进程打印
-    std::cout << "==========================================" << std::endl;
-    std::cout << "SD Upgrade Monitor Started (inotify mode)" << std::endl;
-    std::cout << "Monitor PID: " << getpid() << std::endl;
-    std::cout << "Process Name: XbsHyUpgrade" << std::endl;
-    std::cout << "==========================================" << std::endl;
+    printf("==========================================\n");
+    printf("SD Upgrade Monitor Started (inotify mode)\n");
+    printf("Monitor PID: %d\n", getpid());
+    printf("Process Name: XbsHyUpgrade\n");
+    printf("==========================================\n");
     
     // 先进行一次初始检查（处理开机时TF卡已插入的情况）
     if (is_tfcard_mounted() && check_target_file(SDCARDUPGRADEFILENAME)) {
-        std::cout << "Initial check: Upgrade file exists at startup" << std::endl;
+        printf("Initial check: Upgrade file exists at startup\n");
         if (safe_upgrade_check()) {
             sdcard_upfile_upgrade();
         }
@@ -746,7 +761,7 @@ void SDUpgradeMonitor::monitor_loop(void) {
     
     // 初始化inotify监控
     if (!init_inotify_monitor()) {
-        std::cerr << "Failed to initialize inotify, falling back to polling mode" << std::endl;
+        fprintf(stderr, "Failed to initialize inotify, falling back to polling mode\n");
         // 降级为轮询模式
         while (true) {
             if (is_tfcard_mounted() && check_target_file(SDCARDUPGRADEFILENAME)) {
@@ -762,15 +777,15 @@ void SDUpgradeMonitor::monitor_loop(void) {
     fds[0].fd = inotify_fd;
     fds[0].events = POLLIN;
     
-    std::cout << "Inotify monitor initialized successfully" << std::endl;
-    std::cout << "Waiting for upgrade file events..." << std::endl;
+    printf("Inotify monitor initialized successfully\n");
+    printf("Waiting for upgrade file events...\n");
     
     while (true) {
         // 等待inotify事件，超时时间为1秒（用于定期检查挂载状态）
         int poll_count = poll(fds, 1, 1000);
         
         if (poll_count < 0) {
-            std::cerr << "Poll error: " << strerror(errno) << std::endl;
+            fprintf(stderr, "Poll error: %s\n", strerror(errno));
             sleep(1);
             continue;
         }
@@ -781,8 +796,7 @@ void SDUpgradeMonitor::monitor_loop(void) {
             bool current_mount_state = is_tfcard_mounted();
             
             if (last_mount_state != current_mount_state) {
-                std::cout << "Mount state changed: " << last_mount_state 
-                         << " -> " << current_mount_state << std::endl;
+                printf("Mount state changed: %d -> %d\n", last_mount_state, current_mount_state);
                 
                 // 重新初始化监控
                 if (file_watch_fd >= 0) {
@@ -796,7 +810,7 @@ void SDUpgradeMonitor::monitor_loop(void) {
                         file_watch_fd = inotify_add_watch(inotify_fd, SDCARDUPGRADEFILENAME,
                                                         IN_MODIFY | IN_CLOSE_WRITE | IN_MOVE_SELF | IN_DELETE_SELF);
                         if (file_watch_fd >= 0) {
-                            std::cout << "Re-monitored upgrade file" << std::endl;
+                            printf("Re-monitored upgrade file\n");
                             // 挂载点刚挂载，检查是否有升级文件
                             if (safe_upgrade_check()) {
                                 sdcard_upfile_upgrade();
@@ -820,8 +834,8 @@ void SDUpgradeMonitor::monitor_loop(void) {
 // 启动SD卡监控的独立函数
 void start_sd_upgrade_monitor(void) {
     prctl(PR_SET_NAME, "XbsHyUpgrade", 0, 0, 0);
-    std::cout << "hyby upgrade version 2026/02/05 (inotify mode)" << std::endl;
-    std::cout << "SD Upgrade Monitor started, PID: " << getpid() << std::endl;
+    printf("hyby upgrade version 2026/02/05 (inotify mode)\n");
+    printf("SD Upgrade Monitor started, PID: %d\n", getpid());
 
     SDUpgradeMonitor monitor;
     monitor.monitor_loop();

@@ -8,6 +8,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="${SCRIPT_DIR}/build"
 OUTPUT_DIR="${SCRIPT_DIR}/output"
 
+# 项目名称（与CMakeLists.txt中project()保持一致）
+PROJECT_NAME="SDUpgrade"
+
 # 工具链设置
 TOOLCHAIN_PATH="${SCRIPT_DIR}/toolchain-sunxi-musl/toolchain/bin"
 TOOLCHAIN_PREFIX="arm-openwrt-linux-muslgnueabi-"
