@@ -1,0 +1,137 @@
+Mount state changed: 0 -> 1
+Re-monitored upgrade file
+=== STARTING sdcard_upfile_upgrade() PROCESS ===
+SDCARD UPGRADE FILE FOUND - STARTING UPGRADE
+sh: can't create /sys/kernel/debug/dispdbg/command: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/name: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/param: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/start: nonexistent directory
+Stopping related processes...
+Attempting to kill process: /opt/work/app/run.config
+No running process found: /opt/work/app/run.config
+Attempting to kill process: /opt/work/app/carplay/gocsdk
+Killing /opt/work/app/carplay/gocsdk (PID: 987)
+Sent SIGKILL to PID 987
+Process 987 terminated gracefully
+333
+
+
+
+
+Killing /opt/work/app/carplay/gocsdk (PID: 1011)
+[z-link][15:35:09.258]zlink: zbt server socket disconnect..
+read: I/O error
+Sent SIGKILL to PID 1011
+Process 1011 terminated gracefully
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: zlink.sh
+Killing zlink.sh (PID: 988)
+Sent SIGKILL to PID 988
+Process 988 terminated gracefully
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: z-link
+Killing z-link (PID: 993)
+south_head_recv: recv fail..
+libzlink: control_message_handle: south_head_recv fail(-1)
+libzlink: control_message_handle exit
+[15:35:09.303]libzlink control_main_loop: server disconnect
+Sent SIGKILL to PID 993
+south_head_recv: recv fail..
+libzlink audio_message_recv: south_head_recv fail(-1)
+libzlink audio_message_recv exit
+libzlink audio_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink: video_message_recv: south_head_recv fail(-1)
+libzlink: video_message_recv exit
+libzlink video_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink: AA_bypath_recv_data: south_head_recv fail(-1)
+libzlink: AA_bypath_stop_cb
+[15:35:09.306]libzlink: AA_bypath_stop_cb
+[15:35:09.306]libzlink: aa_bypath_stop_f: no callback
+libzlink: video_message_recv exit
+libzlink AA_bypath_main_loop: server disconnect
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: mdnsd
+Killing mdnsd (PID: 995)
+Sent SIGKILL to PID 995
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: hostapd
+Killing hostapd (PID: 980)
+Sent SIGKILL to PID 980
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: udhcpd
+Killing udhcpd (PID: 982)
+Sent SIGKILL to PID 982
+Process 982 terminated gracefully
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: wpa_supplicant
+Killing wpa_supplicant (PID: 986)
+Sent SIGKILL to PID 986
+333
+
+
+
+
+444
+
+
+
+
+Attempting to kill process: runcarplay
+Killing runcarplay (PID: 991)
+Sent SIGKILL to PID 991

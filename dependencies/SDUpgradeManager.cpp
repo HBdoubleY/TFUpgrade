@@ -8,6 +8,7 @@
 #include <sys/inotify.h>
 #include <algorithm>  // 添加这一行
 #include <poll.h>
+#include <cerrno>
 
 
 SDUpgradeMonitor::SDUpgradeMonitor() : 
@@ -300,40 +301,75 @@ std::vector<pid_t> SDUpgradeMonitor::get_pids_by_cmdline(
 }
 
 void SDUpgradeMonitor::kill_process(const std::string& process_name) {
-    printf("Attempting to kill process: %s\n", process_name.c_str());
+    printf("[KILL] Attempting to kill process pattern: %s, self PID: %d\n",
+           process_name.c_str(), getpid());
 
     std::vector<pid_t> pids = get_pids_by_cmdline(process_name, 0);
     if (pids.empty()) {
-        printf("No running process found: %s\n", process_name.c_str());
+        printf("[KILL] No running process found: %s\n", process_name.c_str());
         return;
     }
     
     for (pid_t pid : pids) {
         if (pid == getpid()) {
-            printf("Skipping self (PID: %d)\n", pid);
+            printf("[KILL] Skipping self (PID: %d)\n", pid);
             continue;
         }
         
-        printf("Killing %s (PID: %d)\n", process_name.c_str(), pid);
+        printf("[KILL] Target: %s (PID: %d)\n", process_name.c_str(), pid);
         
-        if (kill(pid, SIGKILL) == 0) {
-            printf("Sent SIGKILL to PID %d\n", pid);
+        if (kill(pid, SIGTERM) == 0) {
+            printf("[KILL] Sent SIGTERM to PID %d\n", pid);
+        } else {
+            int term_errno = errno;
+            printf("[KILL] SIGTERM failed for PID %d, errno=%d (%s)\n",
+                   pid, term_errno, strerror(term_errno));
+            if (term_errno == ESRCH) {
+                printf("[KILL] PID %d already exited before SIGTERM\n", pid);
+                continue;
+            }
         }
         
+        bool terminated = false;
         for (int i = 0; i < 10; i++) {
+            errno = 0;
             if (kill(pid, 0) != 0) {
-                printf("Process %d terminated gracefully\n", pid);
+                if (errno == ESRCH) {
+                    printf("[KILL] PID %d terminated after SIGTERM (wait %d/10)\n", pid, i + 1);
+                    terminated = true;
+                    break;
+                }
+                if (errno == EPERM) {
+                    printf("[KILL] PID %d exists but no permission to probe (EPERM)\n", pid);
+                } else {
+                    printf("[KILL] Probe kill(pid,0) failed for PID %d, errno=%d (%s)\n",
+                           pid, errno, strerror(errno));
+                }
                 break;
             }
             usleep(100000);
         }
-        
-        if (kill(pid, 0) == 0) {
-            printf("Process %d still alive, sending SIGKILL\n", pid);
-            kill(pid, SIGKILL);
+
+        if (!terminated) {
+            errno = 0;
+            if (kill(pid, 0) == 0) {
+                printf("[KILL] PID %d still alive after SIGTERM, sending SIGKILL\n", pid);
+                if (kill(pid, SIGKILL) == 0) {
+                    printf("[KILL] Sent SIGKILL to PID %d\n", pid);
+                } else {
+                    printf("[KILL] SIGKILL failed for PID %d, errno=%d (%s)\n",
+                           pid, errno, strerror(errno));
+                }
+            } else if (errno == ESRCH) {
+                printf("[KILL] PID %d exited before SIGKILL fallback\n", pid);
+            } else {
+                printf("[KILL] Final probe for PID %d failed, errno=%d (%s)\n",
+                       pid, errno, strerror(errno));
+            }
             usleep(50000);
         }
     }
+    printf("[KILL] Finished process pattern: %s\n", process_name.c_str());
 }
 
 std::string SDUpgradeMonitor::calculate_md5(const std::string& file_path) {
@@ -572,9 +608,12 @@ void SDUpgradeMonitor::sdcard_upfile_upgrade(void) {
     // clear_fb0_all();
 
     // 4. 启动UI线程
+    printf("222\n");
     sleep(2);
+    printf("111\n");
     LvglService(1440, 720);
 
+    printf("666\n");
     for (int i = 0; i < 200; i++) {
         if (upgrade_ui_is_ready()) {
             break;

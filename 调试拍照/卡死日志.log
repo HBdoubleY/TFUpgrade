@@ -1,3 +1,55 @@
+Mount state changed: 0 -> 1
+Re-monitored upgrade file
+[GOC-E] time_set_link_policy_start acl_connect_state:0
+[GOC-D] gap_set_link_policy visible:0 connectable:1
+[GOC-D] gap_set_link_policy visible:1 connectable:1
+[GOC-D] gocBtCmWriteScanEnableCfmHandler result:0
+[GOC-D] gocBtCmWriteScanEnableCfmHandler result:0
+[Error]	(851.606, +642017)	 circ_calc_aa4: Asserted at expression: c->buf != NULL (Out of memory) 	(in lv_draw_mask.c line #1373)
+=== STARTING sdcard_upfile_upgrade() PROCESS ===
+SDCARD UPGRADE FILE FOUND - STARTING UPGRADE
+sh: can't create /sys/kernel/debug/dispdbg/command: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/name: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/param: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/start: nonexistent directory
+Stopping related processes...
+Attempting to kill process: /opt/work/app/run.config
+No running process found: /opt/work/app/run.config
+Attempting to kill process: /opt/work/app/carplay/gocsdk
+Killing /opt/work/app/carplay/gocsdk (PID: 975)
+Sent SIGKILL to PID 975
+Process 975 terminated gracefully
+Killing /opt/work/app/carplay/gocsdk (PID: 1373)
+[z-link][00:17:15.126]zlink: zbt server socket disconnect..
+read: I/O error
+Sent SIGKILL to PID 1373
+Process 1373 terminated gracefully
+Attempting to kill process: zlink.sh
+Killing zlink.sh (PID: 976)
+Sent SIGKILL to PID 976
+Process 976 terminated gracefully
+Attempting to kill process: z-link
+Killing z-link (PID: 1824)
+south_head_recv: recv fail..
+libzlink: control_message_handle: south_head_recv fail(-1)
+libzlink: control_message_handle exit
+[00:17:15.173]libzlink control_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink audio_message_recv: south_head_recv fail(-1)
+libzlink audio_message_recv exit
+libzlink audio_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink: video_message_recv: south_head_recv fail(-1)
+libzlink: video_message_recv exit
+libzlink video_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink: AA_bypath_recv_data: south_head_recv fail(-1)
+libzlink: AA_bypath_stop_cb
+[00:17:15.174]libzlink: AA_bypath_stop_cb
+[00:17:15.174]libzlink: aa_bypath_stop_f: no callback
+libzlink: video_message_recv exit
+libzlink AA_bypath_main_loop: server disconnect
+Sent SIGKILL to PID 1824
 Attempting to kill process: mdnsd
 Killing mdnsd (PID: 983)
 Sent SIGKILL to PID 983

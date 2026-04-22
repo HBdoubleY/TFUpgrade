@@ -1,0 +1,87 @@
+<6>[  171.115569] mmc0: new ultra high speed SDR104 SDHC card at address aaaa
+<6>[  171.117502] mmcblk0: mmc0:aaaa SC16G 14.8 GiB 
+<6>[  171.120396]  mmcblk0:
+<4>[  171.148033] FAT-fs (mmcblk0): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Mount state changed: 0 -> 1
+Re-monitored upgrade file
+=== STARTING sdcard_upfile_upgrade() PROCESS ===
+SDCARD UPGRADE FILE FOUND - STARTING UPGRADE
+sh: can't create /sys/kernel/debug/dispdbg/command: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/name: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/param: nonexistent directory
+sh: can't create /sys/kernel/debug/dispdbg/start: nonexistent directory
+Stopping related processes...
+[KILL] Attempting to kill process pattern: /opt/work/app/run.config, self PID: 990
+[KILL] No running process found: /opt/work/app/run.config
+[KILL] Attempting to kill process pattern: /opt/work/app/carplay/gocsdk, self PID: 990
+[KILL] Target: /opt/work/app/carplay/gocsdk (PID: 987)
+[KILL] Sent SIGTERM to PID 987
+[KILL] PID 987 terminated after SIGTERM (wait 1/10)
+[KILL] Target: /opt/work/app/carplay/gocsdk (PID: 1004)
+[z-link][03:10:22.763]zlink: zbt server socket disconnect..
+read: I/O error
+[KILL] Sent SIGTERM to PID 1004
+[KILL] PID 1004 terminated after SIGTERM (wait 1/10)
+[KILL] Finished process pattern: /opt/work/app/carplay/gocsdk
+[KILL] Attempting to kill process pattern: zlink.sh, self PID: 990
+[KILL] Target: zlink.sh (PID: 988)
+[KILL] Sent SIGTERM to PID 988
+[KILL] PID 988 terminated after SIGTERM (wait 1/10)
+[KILL] Finished process pattern: zlink.sh
+[KILL] Attempting to kill process pattern: z-link, self PID: 990
+[KILL] Target: z-link (PID: 993)
+[KILL] Sent SIGTERM to PID 993
+[KILL] PID 993 exited before SIGKILL fallback
+[KILL] Finished process pattern: z-link
+[KILL] Attempting to kill process pattern: mdnsd, self PID: 990
+[KILL] Target: mdnsd (PID: 1087)
+south_head_recv: recv fail..
+libzlink: video_message_recv: south_head_recv fail(-1)
+libzlink: video_message_recv exit
+libzlink video_main_loop: server disconnect
+[     172.762817]  (none) daemon.err mDNSResponder: mDNSResponder (Engineering Build) (Nov  2 2024 17:08:33) stopping
+[     172.763029]  (none) daemon.err mDNSResponder: mDNS_FinalExit failed to send goodbye for: 015050F4 01   28 _airplay._tcp.local. PTR (none)._airplay._tcp.local.
+[     172.763158]  (none) daemon.err mDNSResponder: mDNS_FinalExit failed to send goodbye for: 01507184 01   26 _zj_mirror._tcp.local. PTR zj._zj_mirror._tcp.local.
+south_head_recv: recv fail..
+libzlink: AA_bypath_recv_data: south_head_recv fail(-1)
+libzlink: AA_bypath_stop_cb
+[03:10:23.861]libzlink: AA_bypath_stop_cb
+[03:10:23.861]libzlink: aa_bypath_stop_f: no callback
+libzlink: video_message_recv exit
+libzlink AA_bypath_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink audio_message_recv: south_head_recv fail(-1)
+libzlink audio_message_recv exit
+libzlink audio_main_loop: server disconnect
+south_head_recv: recv fail..
+libzlink: control_message_handle: south_head_recv fail(-1)
+libzlink: control_message_handle exit
+[03:10:23.862]libzlink control_main_loop: server disconnect
+[KILL] Sent SIGTERM to PID 1087
+[KILL] PID 1087 exited before SIGKILL fallback
+[KILL] Finished process pattern: mdnsd
+[KILL] Attempting to kill process pattern: hostapd, self PID: 990
+[KILL] Target: hostapd (PID: 979)
+[KILL] Sent SIGTERM to PID 979
+<4>[  176.417210] RTW: clear wep or group key for addr:18:9e:ad:04:6d:ae, camid:0
+<4>[  176.417896] RTW: ERROR Free disconnecting network of scanned_queue failed due to pwlan == NULL
+<4>[  176.417896] 
+<4>[  176.418716] RTW: clear key for addr:de:7b:dc:9b:a7:99, camid:2
+<4>[  176.421646] RTW: ERROR Free disconnecting network of scanned_queue failed due to pwlan == NULL
+<4>[  176.421646] 
+[KILL] PID 979 terminated after SIGTERM (wait 10/10)
+[KILL] Finished process pattern: hostapd
+[KILL] Attempting to kill process pattern: udhcpd, self PID: 990
+[KILL] Target: udhcpd (PID: 981)
+[KILL] Sent SIGTERM to PID 981
+[KILL] PID 981 still alive after SIGTERM, sending SIGKILL
+[KILL] Sent SIGKILL to PID 981
+[KILL] Finished process pattern: udhcpd
+[KILL] Attempting to kill process pattern: wpa_supplicant, self PID: 990
+[KILL] Target: wpa_supplicant (PID: 985)
+[KILL] Sent SIGTERM to PID 985
+[KILL] PID 985 terminated after SIGTERM (wait 2/10)
+[KILL] Finished process pattern: wpa_supplicant
+[KILL] Attempting to kill process pattern: runcarplay, self PID: 990
+[KILL] Target: runcarplay (PID: 991)
+[KILL] Sent SIGTERM to PID 991
